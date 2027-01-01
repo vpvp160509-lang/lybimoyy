@@ -19,6 +19,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 </head>
 <body>
 <canvas id="c"></canvas>
+<audio id="music" src="./music.mp3" preload="auto"></audio>
 <div id="sign">от кирюшки</div>
 <script>
 'use strict';
@@ -297,6 +298,14 @@ fontsReady.catch(()=>{}).then(()=>{
   requestAnimationFrame(loop);
   addEventListener('pointerup',()=>{ start=null; });        // тап — показать заново
 });
+  const music = document.getElementById('music');
+music.currentTime = 55;
+
+document.addEventListener('pointerdown', () => {
+  if (music.paused) {
+    music.play().catch(console.error);
+  }
+}, { once: true });
 </script>
 </body>
 </html>
